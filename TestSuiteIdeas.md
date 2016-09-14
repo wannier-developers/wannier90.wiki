@@ -6,14 +6,13 @@ Positions in fractional
 
 could do with an awkward cell (trigonal) to stress the kmesh routine
 
-** the below tests need to be kpoint and gamma tested. Also for optimisation the default is speed (3) should also test memory (0) for the below cases**
+**the below tests need to be kpoint and gamma tested. Also for optimisation. The default is speed (3) and we should also test memory (0) for the below cases**
 
+* guiding centres
 
-guiding centres
+* isolated manifold
 
-isolated manifold
-
-distentanglement - with frozen window and without. With sphere and without
+* distentanglement - with frozen window and without. With sphere and without
 
 
 

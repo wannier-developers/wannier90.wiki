@@ -2,7 +2,7 @@
 
 Positions in Cartesians
 
-Positions in fractional
+Positions in fractional [01][02][03][04]
 
 could do with an awkward cell (trigonal) to stress the kmesh routine
 
@@ -10,9 +10,9 @@ could do with an awkward cell (trigonal) to stress the kmesh routine
 
 * guiding centres
 
-* isolated manifold
+* isolated manifold   kpt[01][02]
 
-* distentanglement - with frozen window and without. With sphere and without
+* distentanglement - with frozen window kpt[03][04] and without. With sphere and without
 
 
 

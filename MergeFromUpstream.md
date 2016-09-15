@@ -12,4 +12,8 @@ Then, every time you want to merge:
 
 At this stage, three different things can happen:
 
-* a
+* Changes have happened only on different files. Then they are ported into your branch, you can continue to work happily.
+* Changes have also happened to files you edited, but git could merge without problems. It will ask you then to store a message for a commit that represents the merge, you can simply accept the default message.
+* There are some conflicts you have to resolve. Then, do a git status, files already 'added' are successfully merged, while files marked as 'both modified' need to be fixed - open them, fix all conflicts (your version and the official version are marked with `<<<<<<` and `>>>>>>` signs). When you fix everything, add these files and then commit + push to finish the merge operation.
+
+Note! If, while merging, you notice there are other things to fix, it's good practice to first complete the merge, commit, and then continue to fix (you can push at the end). Otherwise, your fixes will be "hidden" inside the commit representing the merge.

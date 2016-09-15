@@ -8,11 +8,6 @@ This page contains a summary of the current development efforts, name of people 
 * *Description*: Write an interface between Yambo and Wannier90, taking into account the possibility that eigenvalues need to be resorted if GW corrections swap them.
 * *Status*: almost completed
 
-### Add spinors to the VASP interface
-* *Person in charge*: D. Fritsch (ETHZ, CH)
-* *Description*: Coordinate the work to add the spinors to the VASP interface
-* *Status*: To start
-
 ### non-collinear with ultrasoft in pw2wannier90
 * *Person in charge*: F. Thoele (ETHZ, CH), T. Koretsune (Riken, JP)
 * *Description*: Add non-collinear support with ultrasoft pseudos to the QE interface (pw2wannier90)

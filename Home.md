@@ -10,10 +10,6 @@ This wiki collects some discussion about various details on the Wannier90 code. 
 
 [[Test Suite Ideas|TestSuiteIdeas]]
 
-## References and useful links
-### Code documentation
-https://pypi.python.org/pypi/FORD
+## Misc
 
-### Coding style of other Fortran projects
-ABINIT: https://wiki.abinit.org/doku.php?id=developers:coding_rules
-CP2K: https://www.cp2k.org/dev:codingconventions
+[[References and useful links|ReferencesAndLinks]]

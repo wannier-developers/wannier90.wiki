@@ -43,6 +43,21 @@ This page contains a summary of the current development efforts, name of people 
 * *Description*: Wannier90 Interface for the Gollum code
 * *Status*: In development
 
+### Improve the current library mode to support new features
+* *Person in charge*: Wannier90 developers
+* *Description*: Improve the current library mode to support new features like spinors and symmetry-adapted Wannier functions
+* *Status*: In development
+
+### Design a new library interface
+* *Person in charge*: Wannier90 developers
+* *Description*: Design a new library interface to satisfy users' requirements (see also [[this page|LibraryIdeas]])
+* *Status*: In discussion phase
+
+### Add support for output of bibTeX files
+* *Person in charge*: Wannier90 developers
+* *Description*: Add functionality in the Wannier90 code so that at the end of each run it produces a bibTeX .bib file with all the citations to be used according to the functionality used in the run
+* *Status*: to be implemented
+
 
 ## Recently completed efforts
 
@@ -60,3 +75,13 @@ This page contains a summary of the current development efforts, name of people 
 * *Person in charge*: S. Poncé (Oxford University, UK)
 * *Description*: Implement the infrastructure for having tests in Wannier90, integrate it both with the test farms used for the EPW code (nightly builds) and with Travis-CI
 * *Status*: Test-suite merged, Travis-CI integration activated
+
+### Z2PACK interface
+* *Person in charge*: D. Gretsch
+* *Description*: Implement the necessary changes in Wannier90 to allow Z2PACK to be able to use the Wannier90 routines
+* *Status*: Merged
+
+### FORD infrastructure implementation for automatic code documentation
+* *Person in charge*: D. Gretsch
+* *Description*: Implement the core infrastructure to have FORD automatically document the Wannier90 Fortran codes and routines
+* *Status*: Merged (the code is now in the process of being documented using the FORD syntax)

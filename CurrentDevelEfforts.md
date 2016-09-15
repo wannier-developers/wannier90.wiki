@@ -18,5 +18,32 @@ This page contains a summary of the current development efforts, name of people 
 * *Description*: Add non-collinear support with ultrasoft pseudos to the QE interface (pw2wannier90)
 * *Status*: Just needs to be committed into the QE SVN
 
+### AiiDA plugin for Wannier90
+* *Person in charge*: G. Prandini (EPFL)
+* *Description*: Development of a plugin for AiiDA to be able to automate Wannier90 runs
+* *Status*: Almost finished
+
+### SIESTA interface
+* *Person in charge*: J. Junquera (Unican)
+* *Description*: Wannier90 Interface for the SIESTA code
+* *Status*: Works in the post-processing mode, needs testing in library mode
+
+### CP2K interface
+* *Person in charge*: J. Hutter (UZurich)
+* *Description*: Wannier90 Interface for the CP2K code
+* *Status*: In development
+
+### 
+* *Person in charge*: 
+* *Description*: 
+* *Status*: 
+
+
+### 
+* *Person in charge*: 
+* *Description*: 
+* *Status*: 
+
+
 
 ## Recently completed efforts

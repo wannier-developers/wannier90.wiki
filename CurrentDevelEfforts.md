@@ -38,16 +38,10 @@ This page contains a summary of the current development efforts, name of people 
 * *Description*: Output the matrix elements of the position operator between Wannier functions in a format similar to the one for the Hamiltonian (seedname_hr.dat file)
 * *Status*: to be merged
 
-### 
-* *Person in charge*: 
-* *Description*: 
-* *Status*: 
-
-### 
-* *Person in charge*: 
-* *Description*: 
-* *Status*: 
-
+### Gollum interface
+* *Person in charge*: V. Suarez (U. Oviedo, ES)
+* *Description*: Wannier90 Interface for the Gollum code
+* *Status*: In development
 
 
 ## Recently completed efforts

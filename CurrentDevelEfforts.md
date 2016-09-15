@@ -72,11 +72,11 @@ This page contains a summary of the current development efforts, name of people 
 * *Status*: Test-suite merged, Travis-CI integration activated
 
 ### Z2PACK interface
-* *Person in charge*: D. Gretsch
+* *Person in charge*: D. Gresch (ETHZ)
 * *Description*: Implement the necessary changes in Wannier90 to allow Z2PACK to be able to use the Wannier90 routines
 * *Status*: Merged
 
 ### FORD infrastructure implementation for automatic code documentation
-* *Person in charge*: D. Gretsch
+* *Person in charge*: D. Gresch (ETHZ)
 * *Description*: Implement the core infrastructure to have FORD automatically document the Wannier90 Fortran codes and routines
 * *Status*: Merged (the code is now in the process of being documented using the FORD syntax)

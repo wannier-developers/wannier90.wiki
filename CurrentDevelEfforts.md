@@ -4,7 +4,7 @@ This page contains a summary of the current development efforts, name of people 
 
 ## Current efforts
 ### Yambo interface
-* *Person in charge*: A. Marrazzo (EPFL, CH)
+* *Person in charge*: A. Marrazzo (EPFL, CH), S. Tsirkin (DIPC, ES)
 * *Description*: Write an interface between Yambo and Wannier90, taking into account the possibility that eigenvalues need to be resorted if GW corrections swap them.
 * *Status*: almost completed
 

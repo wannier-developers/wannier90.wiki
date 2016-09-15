@@ -46,6 +46,11 @@ This page contains a summary of the current development efforts, name of people 
 
 ## Recently completed efforts
 
+### Symmetry-adapted Wannier functions
+* *Person in charge*: Y. Nomura (Riken, JP), T. Koretsune (Riken, JP)
+* *Description*: Implement the code to compute the symmetry-adapted Wannier functions
+* *Status*: Merged (the required changes to the pw2wannier90.x Quantum ESPRESSO interface should be merged soon into the QE repository)
+
 ### Improvements to the interpolation routines
 * *Person in charge*: L. Paulatto (UPMC Paris, FR)
 * *Description*: Improve the interpolation routines (bands and operator interpolation) to shift WFs into the Wigner-Seitz cell centred on the other WF when computing matrix elements

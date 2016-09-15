@@ -8,7 +8,7 @@ This wiki collects some discussion about various details on the Wannier90 code. 
 [[Merging from the official repository in my fork|MergeFromUpstream]]
 
 ## Buildbot Test Farm
-New merges into the development branch are checked on multiple platforms / compilers using the [EPW](http://www.epw.org) developers' [buildbot test farm](http://129.67.86.21:8010/)
+New merges into the development branch are checked on multiple platforms / compilers using the Oxford Materials Modelling Laboratory [buildbot test farm](http://129.67.86.21:8010/)
 
 ## Discussions on development details
 

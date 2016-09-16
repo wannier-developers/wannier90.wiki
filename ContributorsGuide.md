@@ -69,4 +69,4 @@ Pull requests made on the `develop` branch will go to the Wannier Developers' Gr
 Whilst we expect to accept the majority of pull requests, it is possible that we will not accept all pull requests. In such cases we will always endeavour to explain to the developer our reasons for not doing so.
 
 ## List of contributors
-Prior to each release of the code, the Wannier Developers’ Group will update the list of contributors in the README file in the root of the distribution so that contributions are appropriately attributed and contributors receive due recognition for their contributions. 
+Prior to each release of the code, the Wannier Developers’ Group will update the list of contributors in the `README` file in the root of the distribution so that contributions are appropriately attributed and contributors receive due recognition for their contributions. 

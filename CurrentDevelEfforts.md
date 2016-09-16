@@ -6,7 +6,7 @@ This page contains a summary of the current development efforts, name of people 
 ### Yambo interface
 * *Person in charge*: A. Marrazzo (EPFL, CH), S. Tsirkin (UPV, ES)
 * *Description*: Write an interface between Yambo and Wannier90, taking into account the possibility that eigenvalues need to be resorted if GW corrections swap them.
-* *Status*: almost completed
+* *Status*: The interface is completed, currently under testing. One example is ready and another one is in preparation. 
 
 ### non-collinear with ultrasoft in pw2wannier90
 * *Person in charge*: F. Thoele (ETHZ, CH), T. Koretsune (Riken, JP)

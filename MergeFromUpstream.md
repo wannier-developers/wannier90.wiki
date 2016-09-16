@@ -1,23 +1,28 @@
 ## How to merge the most recent work on the official repository into my fork
 
-After cloning your fork, you need to do only once the following operation to reference the official repository as "upstream":
+### To be done only once
+* Clone your fork
+* Run the following command to reference the official repository as "upstream":
 
 `git remote add upstream https://github.com/wannier-developers/wannier90.git`
-(also, if you want to be able to pull/merge from pull requests, add the following line the `[remote "upstream"]`:
 
-`fetch = +refs/pull/*/head:refs/remotes/upstream/pr/*`
-
-that allows then to merge from a pull request as e.g. `git fetch upstream` + `git merge upstream/pr/8`)
-
-Then, every time you want to merge:
+### Every time you want to merge
 
 * first commit all your changes (and if you want, also push them to your repository)
 * then, run `git pull upstream develop` to merge all "official" changes in your branch
 
+### Merge behaviour (and merge conflicts)
 At this stage, three different things can happen:
 
 * Changes have happened only on different files. Then they are ported into your branch, you can continue to work happily.
 * Changes have also happened to files you edited, but git could merge without problems. It will ask you then to store a message for a commit that represents the merge, you can simply accept the default message.
 * There are some conflicts you have to resolve. Then, do a git status, files already 'added' are successfully merged, while files marked as 'both modified' need to be fixed - open them, fix all conflicts (your version and the official version are marked with `<<<<<<` and `>>>>>>` signs). When you fix everything, add these files and then commit + push to finish the merge operation.
 
-Note! If, while merging, you notice there are other things to fix, it's good practice to first complete the merge, commit, and then continue to fix (you can push at the end). Otherwise, your fixes will be "hidden" inside the commit representing the merge.
+**Note!** If, while merging, you notice there are other things to fix, it's good practice to first complete the merge, commit, and then continue to fix (you can push at the end). Otherwise, your fixes will be "hidden" inside the commit representing the merge.
+
+## Merging from a pull request
+(also, if you want to be able to pull/merge from pull requests, add the following line the `[remote "upstream"]`:
+
+`fetch = +refs/pull/*/head:refs/remotes/upstream/pr/*`
+
+that allows then to merge from a pull request as e.g. `git fetch upstream` + `git merge upstream/pr/8`)

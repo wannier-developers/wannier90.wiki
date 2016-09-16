@@ -49,7 +49,7 @@ The main development branch is called `develop`. Typically, a developer:
 * creates a fork of the project
 * creates a new branch, branching off from develop, for each different feature, and makes modifications on their fork/branch
  
-  *Note*: this is important. The reason is the following: if you create a pull request, until it's now accepted, if you continue committing in the same branch, the pull request gets updated. Now, if you work at the same time on two features, and one of the two is not yet acceptable, we cannot accept the pull request (so if they come in the same request, neither of them gets accepted). So please work in different branches, and do different pull requests for different features.
+  *Note*: using different branches is important. The reason is the following: if you create a pull request, until when it is accepted, if you continue committing in the same branch, the pull request gets updated. Now, if you work at the same time on two features, and one of the two is not yet acceptable, we cannot accept the pull request (so if they come in the same request, neither of them gets accepted). So please work in different branches, and do different pull requests for different features.
 * When ready to merge changes back, a pull request is made on `develop`.
 
 While working on a branch/fork, merge the develop branch back into it often in order to stay in synchronisation with the current development version of the code and to minimise potential merge conflicts. For the same reason, commit very often your work in small units (use different commits for different functionality, and also commit often in your fork while you work) - this also reduces the risk of merge conflicts.

@@ -5,16 +5,16 @@ As the community of developers grows, it is important to maintain a degree of co
 ## Coding style
 * Code should conform to the Fortran 2003 standard, but avoid using new object-oriented programming (OOP) aspects, because some compilers do not yet support them fully
 * Any MPI code should conform to version 2.x of the MPI standard
-* USE statements should always have the ONLY option with an explicit list of variables
-* Static variables should have the SAVE attribute
+* `USE` statements should always have the `ONLY` option with an explicit list of variables
+* Static variables should have the `SAVE` attribute
 * Type conversions should be explicit
 * Each source file should be a module and should contain the `IMPLICIT NONE` statement
 * depend on as few other modules as possible
-* be declared PRIVATE and have a minimal set of public entities
+* be declared `PRIVATE` and have a minimal set of public entities
 * start with the GPL header that is common to all module files
 * be properly annotated with Fortran Documenter (FORD) comments
 * Subroutines that are public should be named with a common prefix associated with the module in which they sit. E.g., the names of public subroutines in `wannierise_mod.F90` start with `wann_`, etc.
-*Variable, parameter, function, subroutine and module names should be informative and, in so far as possible, maintain consistency of style with existing names
+* Variable, parameter, function, subroutine and module names should be informative and, in so far as possible, maintain consistency of style with existing names
 
 ## Documentation and tutorial examples
 There are a number of different types of documentation associated with the distribution and all relevant ones should be updated and extended to reflect modifications and additions to the code.

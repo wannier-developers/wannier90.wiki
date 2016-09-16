@@ -45,22 +45,26 @@ https://github.com/wannier-developers/wannier90
 We adopt the branching model described here:
 http://nvie.com/posts/a-successful-git-branching-model/
 
-The main development branch is called develop. Typically, a developer creates a fork of the project, and works by branching off from develop and making modifications on their fork/branch. When ready to merge changes back, a pull request is made on develop (for large changes to the code, it is better to do the pull request on a specific branch - you can contact the developers’ team to discuss this option).
+The main development branch is called `develop`. Typically, a developer:
+* creates a fork of the project
+* creates a new branch, branching off from develop, for each different feature, and makes modifications on their fork/branch
+* When ready to merge changes back, a pull request is made on `develop`.
 
 While working on a branch/fork, merge the develop branch back into it often in order to stay in synchronisation with the current development version of the code and to minimise potential merge conflicts. For the same reason, commit very often your work in small units (use different commits for different functionality, and also commit often in your fork while you work) - this also reduces the risk of merge conflicts.
 
-The master branch points to the most recent release of the code. Commits and pull requests should not be done on master.
+*Note on the `master` branch*: The `master` branch points to the most recent release of the code. Commits and pull requests should *not* be done on `master`.
 
-New official releases of the code will be tagged as vX.Y (major release) or vX.Y.Z (minor release).
+New official releases of the code will be tagged as `vX.Y` (major releases) or `vX.Y.Z` (minor releases).
 
-Pull requests made on the develop branch will go to the Wannier Developers’ Group for consideration. Here is a checklist of necessary conditions that must be met for a pull request to be accepted:
+## Necessary conditions for a pull request to be accepted
+Pull requests made on the `develop` branch will go to the Wannier Developers' Group for consideration. Here is a checklist of necessary conditions that must be met for a pull request to be accepted:
 
-The coding style has been adopted
-CHANGE.log has been updated 
-/doc/user_guide/ has been updated (eg, if new input parameters, new functionality, or a new output file type has been added)
-At least an example has been added to the tutorial set in /examples, and /examples/README and /doc/tutorial/ have been updated accordingly (eg, if new functionality has been added)
-A test case has been added to /test-suite/ (eg, if new functionality has been added)
-The code compiles and passes the set of tests in the test suite (which runs automatically when a pull request is made)
+* The coding style has been adopted
+* `CHANGE.log` has been updated 
+* `/doc/user_guide/` has been updated (e.g., if new input parameters, new functionality, or a new input/output files have been added)
+* At least an example has been added to the tutorial set in `/examples`, and `/examples/README` and `/doc/tutorial/` have been updated accordingly (e.g., if new functionality has been added)
+* A test case has been added to `/test-suite/` (e.g., if new functionality has been added)
+* The code compiles and passes the set of tests in the test suite (which runs automatically when a pull request is made)
 
 Whilst we expect to accept the majority of pull requests, it is possible that we will not accept all pull requests. In such cases we will always endeavour to explain to the developer our reasons for not doing so.
 

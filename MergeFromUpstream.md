@@ -4,7 +4,9 @@ After cloning your fork, you need to do only once the following operation to ref
 
 `git remote add upstream https://github.com/wannier-developers/wannier90.git`
 (also, if you want to be able to pull/merge from pull requests, add the following line the `[remote "upstream"]`:
+
 `fetch = +refs/pull/*/head:refs/remotes/upstream/pr/*`
+
 that allows then to merge from a pull request as e.g. `git fetch upstream` + `git merge upstream/pr/8`)
 
 Then, every time you want to merge:

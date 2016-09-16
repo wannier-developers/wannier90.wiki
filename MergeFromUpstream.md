@@ -21,8 +21,10 @@ At this stage, three different things can happen:
 **Note!** If, while merging, you notice there are other things to fix, it's good practice to first complete the merge, commit, and then continue to fix (you can push at the end). Otherwise, your fixes will be "hidden" inside the commit representing the merge.
 
 ## Merging from a pull request
-(also, if you want to be able to pull/merge from pull requests, add the following line the `[remote "upstream"]`:
+If you want to be able to pull/merge from pull requests sent on the `upstream` repository, add the following line the `[remote "upstream"]` section of your `.git/config` file in the top folder of your repo:
 
 `fetch = +refs/pull/*/head:refs/remotes/upstream/pr/*`
 
-that allows then to merge from a pull request as e.g. `git fetch upstream` + `git merge upstream/pr/8`)
+Once you do this, you can merge from a pull request using:
+* `git fetch upstream` followed by 
+* `git merge upstream/pr/8` (replace 8 with the pull request ID you want to merge from)

@@ -18,10 +18,10 @@ As the community of developers grows, it is important to maintain a degree of co
 
 ## Documentation and tutorial examples
 There are a number of different types of documentation associated with the distribution and all relevant ones should be updated and extended to reflect modifications and additions to the code.
-CHANGE.log in the root directory of the distribution describes the updates with respect to the most recent release
-/doc/user_guide/ is the main User Guide for the code, where new variables, input parameters, functionality and file formats should be described
-/doc/tutorial/ is the tutorial guide for the examples in /examples/ and should be updated whenever a new example is added
-/examples/README provides a very brief description of each example and the associated functionality that it covers
+* `CHANGE.log` in the root directory of the distribution describes the updates with respect to the most recent release
+* `/doc/user_guide/` is the main User Guide for the code, where new variables, input parameters, functionality and file formats should be described
+* `/doc/tutorial/` is the tutorial guide for the examples in /examples/ and should be updated whenever a new example is added
+* `/examples/README` provides a very brief description of each example and the associated functionality that it covers
 FORD annotations should be included in all code that is developed
 
 ## Test suite

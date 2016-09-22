@@ -5,7 +5,7 @@ This wiki collects some discussion about various details on the Wannier90 code. 
 [[This page|CurrentDevelEfforts]] contains a summary of the current development efforts, name of people in charge, and the current status. If you want to contribute on the same feature, please contact the person in charge to coordinate and avoid to duplicate the work. If you want to start working on a new feature, it would be very useful if you drop a message to the wannier developers (e.g. on the mailing list) so we can add your contribution to the list.
 
 ## How to contribute
-Look at [[this page|ContributorsGuide]] for a guide to contributing to Wannier90.
+We kindly request that all contributions to the code follow the advice and recommendations in the [[Guide for Contributors|ContributorsGuide]]. This includes information about the requirements for coding style, naming conventions, documentation and commenting, and the addition of examples and test cases for new functionality. 
 
 ## Git suggestions and tricks
 [[Merging from the official repository in my fork|MergeFromUpstream]]

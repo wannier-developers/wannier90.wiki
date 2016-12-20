@@ -8,11 +8,6 @@ This page contains a summary of the current development efforts, name of people 
 * *Description*: Write an interface between Yambo and Wannier90, taking into account the possibility that eigenvalues need to be resorted if GW corrections swap them.
 * *Status*: The interface is completed, currently under testing. One example is ready and another one is in preparation. 
 
-### non-collinear with ultrasoft in pw2wannier90
-* *Person in charge*: F. Thoele (ETHZ, CH), T. Koretsune (Riken, JP)
-* *Description*: Add non-collinear support with ultrasoft pseudos to the QE interface (pw2wannier90)
-* *Status*: Just needs to be committed into the QE SVN
-
 ### AiiDA plugin for Wannier90
 * *Person in charge*: G. Prandini (EPFL, CH)
 * *Description*: Development of a plugin for AiiDA to be able to automate Wannier90 runs
@@ -27,11 +22,6 @@ This page contains a summary of the current development efforts, name of people 
 * *Person in charge*: J. Hutter (U. Zurich, CH)
 * *Description*: Wannier90 Interface for the CP2K code
 * *Status*: In development
-
-### Matrix elements of the position operator
-* *Person in charge*: P. Garcia Fernandez (Unican, ES)
-* *Description*: Output the matrix elements of the position operator between Wannier functions in a format similar to the one for the Hamiltonian (seedname_hr.dat file)
-* *Status*: to be merged
 
 ### Gollum interface
 * *Person in charge*: V. Suarez (U. Oviedo, ES)
@@ -59,7 +49,7 @@ This page contains a summary of the current development efforts, name of people 
 ### Symmetry-adapted Wannier functions
 * *Person in charge*: T. Koretsune (Riken, JP), R. Arita (Riken, JP), Y. Nomura (U. Tokyo, JP)
 * *Description*: Implement the code to compute the symmetry-adapted Wannier functions
-* *Status*: Merged (the required changes to the pw2wannier90.x Quantum ESPRESSO interface should be merged soon into the QE repository)
+* *Status*: Merged (the required changes to the pw2wannier90.x Quantum ESPRESSO interface are also merged into the QE repository)
 
 ### Improvements to the interpolation routines
 * *Person in charge*: L. Paulatto (UPMC Paris, FR)
@@ -80,3 +70,13 @@ This page contains a summary of the current development efforts, name of people 
 * *Person in charge*: D. Gresch (ETHZ)
 * *Description*: Implement the core infrastructure to have FORD automatically document the Wannier90 Fortran codes and routines
 * *Status*: Merged (the code is now in the process of being documented using the FORD syntax)
+
+### non-collinear with ultrasoft in pw2wannier90
+* *Person in charge*: F. Thoele (ETHZ, CH), T. Koretsune (Riken, JP)
+* *Description*: Add non-collinear support with ultrasoft pseudos to the QE interface (pw2wannier90)
+* *Status*: Committed to the QE SVN
+
+### Matrix elements of the position operator
+* *Person in charge*: P. Garcia Fernandez (Unican, ES)
+* *Description*: Output the matrix elements of the position operator between Wannier functions in a format similar to the one for the Hamiltonian (seedname_hr.dat file)
+* *Status*: Merged

@@ -26,4 +26,4 @@ New merges into the development branch are checked on multiple platforms / compi
 
 [[References and useful links|ReferencesAndLinks]]
 
-[[Making a release|MakingARelease]]
+[[Making a release|Making-A-Release]]

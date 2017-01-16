@@ -25,3 +25,5 @@ New merges into the development branch are checked on multiple platforms / compi
 ## Misc
 
 [[References and useful links|ReferencesAndLinks]]
+
+[[Making a release|MakingARelease]]

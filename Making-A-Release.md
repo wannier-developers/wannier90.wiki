@@ -18,4 +18,8 @@ Finally:
   (updated, i.e. at the latest commit) and run (in the main repo, not in your fork):
   
   ``git tag vX.Y.Z``
+
+ This will tag the latest commit. Run ``git tag -l`` to check that the new tag follows the same syntax of the other ones, and that there are no spurious tags.
+
+* 
   

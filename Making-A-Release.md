@@ -21,5 +21,9 @@ Finally:
 
  This will tag the latest commit. Run ``git tag -l`` to check that the new tag follows the same syntax of the other ones, and that there are no spurious tags.
 
-* 
+* Push the tags to the official repository:
+
+  ``git push --tags``
+
+* Merge ``develop`` into ``master`` (with a pull request from the website)
   

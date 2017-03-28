@@ -28,7 +28,14 @@ We have identified four main "tasks" to investigate/work on, that might potentia
     * Is this a good idea? Maybe for the global output.
     * Otherwise, pass a filename, and Fortran takes care of producing an output?
   * How to get the data into the code? Higher level program shouldn't need to know about derived types. We should use a flat interface, where we ask Wannier in a library call to allocate a new derived type are return to the outer code an integer handle, that is then passes in each library call to set the internal values.
-  * Function call to preform actions (wannierise) and to return values, e.g. `w90_get_u` `w90_get_spreads` `w90_get_centres`. 
+  * Function call to preform actions (wannierise) and to return values, e.g. `w90_get_u` `w90_get_spreads` `w90_get_centres`.  
+    * Maybe we want to have a single function to get back properties, that receives a string telling what to return? Something like, from python "pseudocode"):
+      ```
+      the_size = W90SizeObject()
+      w90_get_size('energy', the_size)
+      numpy_array_var = w90_allocate(the_size)
+      w90_get('energy', numpy_array_var)
+      ```
     * Note: we might want to access interpolated properties too. Aim: write the core routines (e.g. only to get arrays) and developers will add the functions they are interested in, or eventually plot them using either our routines, or their own routines.
 
 

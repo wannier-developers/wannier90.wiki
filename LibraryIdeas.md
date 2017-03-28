@@ -12,6 +12,14 @@ We have identified four main "tasks" to investigate/work on, that might potentia
 * **Write down a specification document with what we think should be called from a library, and what probably could stay just in the executable**
   * e.g.: does it make sense to make library calls for BoltzWann? Or this can stay in the main executable?
   * To be later discussed with the community
+  * Explicitly list the outputs of each 'core' library function (and the dependencies)
+  * Rough initial discussion:
+    * Initialisation
+    * Disentangle 
+    * Wannierise
+    * Interpolation (just core routines to get back arrays; the outer caller will decide to pass e.g. the correct k-points for a band structure, get back an array of energies and then take care externally for plotting etc.). Basically a library interface to geninterp. We need also to allow external codes to interpolate other operators beside H (derivatives, and others?)
+    * WF on a real-space grid (again probably only get back arrays)
+  * Postw90 routines: needs discussion on which need to be in the library; they would all depend on Wannierise (e.g. Berry, Boltzwann, ...)
 * **Start prototyping an external caller that would use the library (in Fortran, or probably start directly from Python also to make sure we never use concepts that are too specific to Fortran.**
   * Idea behind it: eventually, the main wannier90 should use the library
   * There is still the possibility that some logic is only in wannier_prog, but the core logic should be in the library

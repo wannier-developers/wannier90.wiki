@@ -5,14 +5,14 @@ We have identified four main "tasks" to investigate/work on, that might potentia
   * no saved data in the modules: it means we need data in derived types (and perhaps the main holding object is a derived type of derived types). This enables the code to handle multiple instances.
   * Re-entrant -> no saved data. everyone dellocated by the end of the run. Or a function to deallocate?
   * Possible idea (at least as a first step): mirror the current structure of the code; every module with public variables is converted to a derived type whose members are the current public variables. They are all grouped in a global 'w90' derived datatype, that is the one passed around
-* Properly take care of the error messages, don't stop but return a error message back to the caller
+* **Properly take care of the error messages, don't stop but return a error message back to the caller**
   * Remove all `stop` calls in functions
   * Note: it's not sufficient to rewrite io_error: if this is called, some internal variables might be set to keep track of the error, but we need to have some kind of 'exception' management that is propagated up to the caller, when io_error is called deep inside a routine
-  * all library functions must give return code to say what error happened (when different from zero). Do we need to pass other info (human-readable information? Or integers/floats to allow the outer codes to do some automatic recovery?
-* Write down a specification document with what we think should be called from a library, and what probably could stay just in the executable
+  * all library functions must give return code to say what error happened (when different from zero). Do we need to pass other info (human-readable information? Or integers/floats to allow the outer codes to do some automatic recovery?)
+* **Write down a specification document with what we think should be called from a library, and what probably could stay just in the executable**
   * e.g.: does it make sense to make library calls for BoltzWann? Or this can stay in the main executable?
   * To be later discussed with the community
-* Start prototyping an external caller that would use the library (in Fortran, or probably start directly from Python also to make sure we never use concepts that are too specific to Fortran.
+* **Start prototyping an external caller that would use the library (in Fortran, or probably start directly from Python also to make sure we never use concepts that are too specific to Fortran.**
   * Idea behind it: eventually, the main wannier90 should use the library
   * There is still the possibility that some logic is only in wannier_prog, but the core logic should be in the library
   * Understand how to avoid creation of files: probably the library should only set internal arrays, and the caller can get those back. Main wannier_prog will have the plotting/file writing routines (e.g. XSF, ...). We could still have these callable from the library (optionally), we have though probably to pass a filename from the outside (e.g. if there are multiple instances of W90 running concurrently, called from the same main code, in different MPI communicators)

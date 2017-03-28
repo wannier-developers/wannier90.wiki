@@ -23,12 +23,12 @@ We have identified four main "tasks" to investigate/work on, that might potentia
     * Note: we might want to access interpolated properties too. Aim: write the core routines (e.g. only to get arrays) and developers will add the functions they are interested in, or eventually plot them using either our routines, or their own routines.
 
 
-More general discussions (mainly on input/wannier -pp/nnkp file, Amn vs. projections, or k-points):
+* More general discussions (mainly on input/wannier -pp/nnkp file, Amn vs. projections, or k-points):
   * projections currently in win file. Instead, core library should work with `Amn`. Be careful about guiding centres!!
   * Also, maybe the part generating the nnkp can be a different module, and the main module instead takes care of minimisation of the spread. 
   * Amn will need to be optional when automatic minimisation is implemented.
   * k-points: add a function to which you can pass `mp_grid` and returns list of k-points. These two pieces of information can then be passed to the main library routine. Probably it's ok to keep the redundancy (both `mp_grid` and the explicit list) because in the future it might be possible to pass only the irreducible BZ?
-
+  * how to deal with b-vectors: input to wannier library mode, but we also provide a utility function to avoid people reimplement it? (Probably, same thing as for the k-points)
 
 * Parallelisation
   *  long term project, but need to scope out before library finalised (but currently - March 2017 - we might have it already in place)

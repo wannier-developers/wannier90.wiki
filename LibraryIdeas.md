@@ -1,9 +1,10 @@
 We have identified four main "tasks" to investigate/work on, that might potentially be started in parallel.
 
-* Convert the code to be "thread-safe" (i.e., no 'saved'/global variables, but pass them all in a
-  global datastructure)
+* **Convert the code to be "thread-safe" (i.e., no 'saved'/global variables, but pass them all in a
+  global datastructure)**
   * no saved data in the modules: it means we need data in derived types (and perhaps the main holding object is a derived type of derived types). This enables the code to handle multiple instances.
-  * Re-entrant -> no saved data. everyone dellocated by the end of the run.
+  * Re-entrant -> no saved data. everyone dellocated by the end of the run. Or a function to deallocate?
+  * Possible idea (at least as a first step): mirror the current structure of the code; every module with public variables is converted to a derived type whose members are the current public variables. They are all grouped in a global 'w90' derived datatype, that is the one passed around
 * Properly take care of the error messages, don't stop but return a error message back to the caller
   * Remove all `stop` calls in functions
   * Note: it's not sufficient to rewrite io_error: if this is called, some internal variables might be set to keep track of the error, but we need to have some kind of 'exception' management that is propagated up to the caller, when io_error is called deep inside a routine

@@ -7,35 +7,33 @@ We have identified four main "tasks" to investigate/work on, that might potentia
 * Properly take care of the error messages, don't stop but return a error message back to the caller
   * Remove all `stop` calls in functions
   * Note: it's not sufficient to rewrite io_error: if this is called, some internal variables might be set to keep track of the error, but we need to have some kind of 'exception' management that is propagated up to the caller, when io_error is called deep inside a routine
+  * all library functions must give return code to say what error happened (when different from zero). Do we need to pass other info (human-readable information? Or integers/floats to allow the outer codes to do some automatic recovery?
 * Write down a specification document with what we think should be called from a library, and what probably could stay just in the executable
   * e.g.: does it make sense to make library calls for BoltzWann? Or this can stay in the main executable?
   * 
 * Start prototyping an external caller that would use the library (in Fortran, or probably start directly from Python also to make sure we never use concepts that are too specific to Fortran.
-  * 
+  * Idea behind it: eventually, the main wannier90 should use the library
+  * There is still the possibility that some logic is only in wannier_prog, but the core logic should be in the library
+  * Understand how to avoid creation of files: probably the library should only set internal arrays, and the caller can get those back. Main wannier_prog will have the plotting/file writing routines (e.g. XSF, ...). We could still have these callable from the library (optionally), we have though probably to pass a filename from the outside (e.g. if there are multiple instances of W90 running concurrently, called from the same main code, in different MPI communicators)
+  * output files, one option: pass open unit for standard output; think to a library call to open a file and return a handle (and one to close the file) so the library can be called also from non-fortran codes.
+    * Is this a good idea? Maybe for the global output.
+    * Otherwise, pass a filename, and Fortran takes care of producing an output?
+  * How to get the data into the code? Higher level program shouldn't need to know about derived types. We should use a flat interface, where we ask Wannier in a library call to allocate a new derived type are return to the outer code an integer handle, that is then passes in each library call to set the internal values.
+  * Function call to preform actions (wannierise) and to return values, e.g. `w90_get_u` `w90_get_spreads` `w90_get_centres`. 
+    * Note: we might want to access interpolated properties too. Aim: write the core routines (e.g. only to get arrays) and developers will add the functions they are interested in, or eventually plot them using either our routines, or their own routines.
 
 
+More general discussions (mainly on input/wannier -pp/nnkp file, Amn vs. projections, or k-points):
+  * projections currently in win file. Instead, core library should work with `Amn`. Be careful about guiding centres!!
+  * Also, maybe the part generating the nnkp can be a different module, and the main module instead takes care of minimisation of the spread. 
+  * Amn will need to be optional when automatic minimisation is implemented.
+  * k-points: add a function to which you can pass `mp_grid` and returns list of k-points. These two pieces of information can then be passed to the main library routine. Probably it's ok to keep the redundancy (both `mp_grid` and the explicit list) because in the future it might be possible to pass only the irreducible BZ?
 
 
-* Main wannier90 should use the library
-
-* Avoid creation of files - so all in function calls
-
-* projections currently in win file. Instead, core library should work with `Amn`. Be careful about guiding centres!!
-* Also, maybe the part generating the nnkp can be a different module, and the main module instead takes care of minimisation of the spread. 
-* Amn will need to be optional when automatic minimisation is implemented.
-* k-points: add a function to which you can pass `mp_grid` and returns list of k-points. These two pieces of information can then be passed to the main library routine. Probably it's ok to keep the redundancy (both `mp_grid` and the explicit list) because in the future it might be possible to pass only the irreducible BZ?
-
-* Output:
-  * all library functions must give return code to say what error happened (when different from zero)
-  * output files: pass open unit for standard output; think to a library call to open a file and return a handle (and one to close the file) so the library can be called also from non-fortran codes
-
-* parallelisation
-  *  long term project, but need to scope out before library finalised
+* Parallelisation
+  *  long term project, but need to scope out before library finalised (but currently - March 2017 - we might have it already in place)
   * parallelisation strategies (these are the two extremes, we can tune the # of CPUs for each of the two tasks):
     * Gamma only (parallelise diagonalization of large matrices)
     * lots of k-points (parallelise on k-points)
   * Question: we need to choose how do we set the # of CPUs for the two levels, and if we freeze only these two levels, or we want to be able to pass parallelisation options more generally so we can extend this in the future
-   
-* How to get the data into the code? Higher level program shouldn't need to know about derived types. We should use a flat interface, where we ask Wannier in a library call to allocate a new derived type are return to the outer code an integer handle, that is then passes in each library call to set the internal values.
-* Function call to preform actions (wannierise) and to return values, e.g. `w90_get_u` `w90_get_spreads` `w90_get_centres`. 
-  * Note: we might want to access interplated properties too. Aim: write the core routines and developers will add the functions they are interested in.
+  * From a library point of view, we need to understand how to pass this info. Probably in a very initial setup function call. Check also from python from the multiprocessing module.

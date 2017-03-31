@@ -27,16 +27,13 @@ FORD annotations should be included in all code that is developed
 
 ## Test suite
 A set of tests is provided with Wannier90, in the folder `test-suite`.
-If you add new functionality, it is expected that you also add the respective tests to make sure the functionality always behaves as expected. 
+If you add new functionality, it is required that you also add the respective tests to make sure the functionality always behaves as expected. 
 
-Tests are grouped in a few families (tests running only using Wannier, or tests needing also the interface e.g. Quantum ESPRESSO + pw2wannier90).
-If possible, try to add only tests that require only Wannier90, and that run within a few seconds. In most cases, this is possible (tests do not need to be converged, just need to check that the functionality is working as expected).
+Try to add only tests that run within a few seconds. In most cases, this is possible (tests do not need to be converged, just need to check that the functionality is working as expected).
 
-Before committing, please check that the code compiles and that the tests run for you: you can run `make test` from the main folder, or `make run-tests` from the test-suite folder (there are more options to run different set of tests: run just `make` from the `test-suite` folder to see them, or read the README documentation in that folder).
+Before committing, please check that the code compiles and that the tests run for you. To know how to write a test, and how to run them, read the README file inside the `test-suite` folder.
 
-Also, when you create a pull request, Travis-ci will run the same tests and show a green tick or a red cross depending on whether all the tests (that do not require the interface) pass. This typically takes just a few minutes, so after you create a pull request please check that all tests have passed.
-
-Finally, to learn how to write a new test, read the documentation into the README file of the test-suite folder.
+Also, when you create a pull request, Travis-CI will run the same tests and show a green tick or a red cross depending on whether all the tests (that do not require the interface) pass. This typically takes just a few minutes, so after you create a pull request please check that all tests have passed.
 
 # GitHub repository and management of pull requests
 

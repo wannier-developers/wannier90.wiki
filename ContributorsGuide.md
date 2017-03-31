@@ -27,7 +27,7 @@ FORD annotations should be included in all code that is developed
 
 ## Test suite
 A set of tests is provided with Wannier90, in the folder `test-suite`.
-If you add new functionality, it is required that you also add the respective tests to make sure the functionality always behaves as expected. 
+If you add new functionality, **it is required that you also add the respective tests** to make sure the functionality always behaves as expected. 
 
 Try to add only tests that run within a few seconds. In most cases, this is possible (tests do not need to be converged, just need to check that the functionality is working as expected).
 

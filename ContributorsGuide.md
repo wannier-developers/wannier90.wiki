@@ -16,6 +16,7 @@ As the community of developers grows, it is important to maintain a degree of co
   - be properly annotated with Fortran Documenter (FORD) comments
 * Subroutines that are public should be named with a common prefix associated with the module in which they sit. E.g., the names of public subroutines in `wannierise_mod.F90` start with `wann_`, etc.
 * Variable, parameter, function, subroutine and module names should be informative and, in so far as possible, maintain consistency of style with existing names
+* Indentation should be of level 2, and is enforced thanks to the [fprettify](https://github.com/pseewald/fprettify/) code. See [below](#automatic-pre-commits-spaces-indentation-) for instructions on how to automatically format your code.
 
 ## Documentation and tutorial examples
 There are a number of different types of documentation associated with the distribution and all relevant ones should be updated and extended to reflect modifications and additions to the code.
@@ -34,6 +35,47 @@ Try to add only tests that run within a few seconds. In most cases, this is poss
 Before committing, please check that the code compiles and that the tests run for you. To know how to write a test, and how to run them, read the README file inside the `test-suite` folder.
 
 Also, when you create a pull request, Travis-CI will run the same tests and show a green tick or a red cross depending on whether all the tests (that do not require the interface) pass. This typically takes just a few minutes, so after you create a pull request please check that all tests have passed.
+
+## Automatic pre-commits (spaces, indentation, ...)
+### Installing the precommit hooks
+To install the pre-commit hooks, so that they run automatically at every commit,
+go into the main Wannier90 repository folder and run:
+```bash
+pip install --user pre-commit
+pre-commit install 
+```
+**Note**: If you can't run the `pre-commit` command, it's probably because 
+the directory where `pip` installs the executables is not in your path.
+You can try to check if the files in in one of the locations, and then add them
+to the path (or calling the executable directly from that folder):
+
+- `~/Library/Python/2.7/bin/pre-commit` (Mac Users)
+- `~/.local/bin/pre-commit` (Linux users, tested on Ubuntu)
+
+### Running the pre-commit hooks
+Just try to `git add` the files you prepared, and `git commit` some changes - 
+the pre-commit hooks will run and, if needed, reformat your code.
+If there was nothing to do, you will go through with your commit.
+Otherwise, you will be presented with an error message, and the files will 
+be already changed in your folder. Just add them and commit again.
+
+If you want to manually run the pre-commit scripts, run ``pre-commit run` (note 
+that you have to `git add` the files first).
+
+### About long lines
+At the moment, if there is a too-long line, it will not be indented and a warning
+is printed on the screen, but the commit will go through.
+At the moment we suggest to split the line manually and committing again
+(anyway probably some compilers will complain). 
+In the future, we plan to convert this to an error 
+(check discussion [here](https://github.com/pseewald/fprettify/issues/6)
+on discussion for the implementation of this option).
+
+### Testing the `fprettify` command on all files
+For speed reason, the `fprettify` command will run only 
+on files that have been actually modified.
+
+If you want, you can check *all* (matching) files by running `pre-commit run --all-files`.
 
 # GitHub repository and management of pull requests
 

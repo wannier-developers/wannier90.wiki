@@ -59,6 +59,10 @@ If there was nothing to do, you will go through with your commit.
 Otherwise, you will be presented with an error message, and the files will 
 be already changed in your folder. Just add them and commit again.
 
+**Note**: if, while developing, you prefer for some reason to
+commit without running the pre-commit/fprettify, you can commit 
+with `git commit --no-verify`
+
 If you want to manually run the pre-commit scripts, run ``pre-commit run` (note 
 that you have to `git add` the files first).
 

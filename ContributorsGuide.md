@@ -67,13 +67,18 @@ If you want to manually run the pre-commit scripts, run ``pre-commit run` (note
 that you have to `git add` the files first).
 
 ### About long lines
-At the moment, if there is a too-long line, it will not be indented and a warning
-is printed on the screen, but the commit will go through.
-At the moment we suggest to split the line manually and committing again
-(anyway probably some compilers will complain). 
-In the future, we plan to convert this to an error 
-(check discussion [here](https://github.com/pseewald/fprettify/issues/6)
-on discussion for the implementation of this option).
+If there is a too-long line, at the moment fprettify [is not able to deal with it](https://github.com/pseewald/fprettify/issues/6). 
+The code will not indent the line and a warning will be printed on the screen.
+Normally this is not considered an error, but we decided to return an error
+if anything is output to stdout/stderr.
+
+If you your commit fails because of a warning, check the line referenced
+in the output of pre-commit, then edit the file and split the line 
+manually (using a `&` symbol at the end of each line), then run `pre-commit run`
+again until when there is message anymore (note that `fprettify` will indent 
+the second and following lines depending on where you put the `&` symbol, to align 
+with the corresponding open bracket - so you need to think and find the "right"
+point to split the line so that all of them are within the required length).
 
 ### Testing the `fprettify` command on all files
 For speed reason, the `fprettify` command will run only 

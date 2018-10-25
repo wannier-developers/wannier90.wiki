@@ -63,7 +63,7 @@ be already changed in your folder. Just add them and commit again.
 commit without running the pre-commit/fprettify, you can commit 
 with `git commit --no-verify`
 
-If you want to manually run the pre-commit scripts, run ``pre-commit run` (note 
+If you want to manually run the pre-commit scripts, run `pre-commit run` (note 
 that you have to `git add` the files first).
 
 ### About long lines

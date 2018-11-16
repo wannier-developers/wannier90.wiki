@@ -39,7 +39,7 @@ Yes! You need to register: go to [http://www.wannier.org/forum.html](http://www.
 * If you know how to fix the bug then make a pull-request. Your fix must comply to the wannier90 contributor guides in order to be accepted (see [https://github.com/wannier-developers/wannier90/wiki/ContributorsGuide](https://github.com/wannier-developers/wannier90/wiki/ContributorsGuide))
 
 ## I have got an idea! How do I report a wish?
-We’re always happy to listen to suggestions. The best way to report a suggestion/wish is by raising an issue on the issues page ([https://github.com/wannier-developers/wannier90/issues](https://github.com/wannier-developers/wannier90/issues)) of the wannier90 GitHub repository. In this way, the wannier90 developers have a record of your suggestion and can attach a label to it. This will also increase the chances that your idea will be implemented by other contributors. Alternatively, you may send an email to the wannier90 developers.
+We’re always happy to listen to suggestions. The best way to report a suggestion/wish is by raising an issue on the issues page ([https://github.com/wannier-developers/wannier90/issues](https://github.com/wannier-developers/wannier90/issues)) of the wannier90 GitHub repository. In this way, the wannier90 developers have a record of your suggestion and can attach a label to it. This will also increase the chances that your idea will be implemented by other contributors. Alternatively, you may send an email to the wannier90 developers. N.B. A convention for the use of this mailing list is to sign with your name and affiliation in all posts, and we would all be very grateful if you would please adhere to this convention.
 
 ## I want to help! How can I contribute to wannier90?
 Great! There’s always plenty of functionality to add. The best way to contribute is to make a pull-request to the develop branch of the wannier90 GitHub repository ([https://github.com/wannier-developers/wannier90](https://github.com/wannier-developers/wannier90)). Your contribution must comply to the wannier90 Contributors guidelines (see [https://github.com/wannier-developers/wannier90/wiki/ContributorsGuide](https://github.com/wannier-developers/wannier90/wiki/ContributorsGuide))
@@ -64,5 +64,62 @@ theory code) you will need to download it either from
 the webpage [http://www.quantum-espresso.org](http://www.quantum-espresso.org) or from the GitLab repository of the Quantum ESPRESSO Foundation [https://gitlab.com/QEF/q-e](https://gitlab.com/QEF/q-e). Then compile the pw program and the wannier90 interface
 program pw2wannier90. For instructions, please refer to the documentation that comes with the
 quantum ESPRESSO distribution.
+
 For examples of how to use pw and wannier90 in conjunction with each other, see the wannier90
 Tutorial.
+
+# From the mailing list
+## Issues arising from using wannier90.x
+It is worth to mention that many of the general issues arising from using wannier90.x and postw90.x may be solved by making sure to have the latest version of these programs installed, which can be downloaded from the wannier-developer repository on GitHub.
+
+### How do I choose the orbitals in the projection block?
+Our experience is that when computing Wannier functions for an isolated set of bands, setting the projections to *random* usually works just fine - in other words the minimisation is fairly robust to the initial guess for the WFs.
+
+When computing WFs for entangled bands, this is less true and it is usually important to provide both a set of projection centres that correspond to your chemical intuition for where the final WFs might be, and to adjust the frozen/inner and outer energy windows appropriately to include the states that are needed in the final subspace. This needs some trial and error and experience. 
+
+Alternatively, one can use the SCDM-k algorithm [[Damle, Lin arXiv:1703.06958](https://arxiv.org/abs/1703.06958)], which is parameter-free for insulators, and only needs two parameters for system with entangled bands. This method is currently implemented in pw2wannier90.x, see user guide for the definition of the keywords and example 27 of the wannier90 tutorial.
+
+### Difference between projections vs. spinor_projections blocks
+If `spinors=true` in the .win file, then a spinor_projections block is written to the .nnkp file; otherwise it's a projections block. In both cases, the projections are defined in the .win file within the projections block (see Chapter 3 of user guide). This was done to preserve backward compatibility when spinor projections were added.
+
+### "param_get_projection: too many projections defined "
+Assuming that you have no entangled bands you have to match number
+of bands and number of wannier functions with the number of projections
+defined.
+
+ The wannier90 keyword ?spin? is only used when plotting - so it has no effect on the calculations. (I think I should probably change the code so that if spinors=true, you can?t set the spin variable)
+
+### Kramers degeneracy broken by Wannier interpolation/interpolation of bands on equivalent k-paths gives different result
+Try setting `use_ws_distance = .true.` in the .win input file, it might be able to solve both problems.
+
+### hexagonal cells --- Error: too many neighbours found
+This is an issue with hexagonal cells, and fine k-point grids. There is no need to change search_shells. All you need to do is to specify the unit cell parameters more precisely.
+ 
+
+## pw2wannier90
+### Wrong number of k-points with spin-orbit coupling
+The key point is that if you have a system with spin-orbit coupling - then you cannot globally divide the states into spin-up and spin-down.
+The keywords  `spin_component = up` and `spin_component = down` in pw2wannier90 are not valid. Pw2wannier90 should probably be improved to give a more sensible error message in this case.
+
+### Error: Lattice mismatch
+In wannier90 the default units for the coordinates of the unit cell are Angstroms. To instruct the program that you want the coordinates in Bohrs you need to add `Bohr` to the first line inside the unit_cell_cart block. If, for instance, in the scf file the coordinates of the unit cell are given in 'alat' and also you have specified celldm(1), then the coordinates will be in units of Bohr. In the wannier90 input file (.win), in order to have the same coordinates, you will have to write
+
+`begin unit_cell_cart`
+
+`bohr`
+
+`...` <-- coordinates in the scf file multiplied by celldm(1)
+
+`end unit_cell_cart`
+
+
+
+## Other interfaces
+### VASP --- NBANDS changes during calculation
+The number of bands has to be an integer multiple of the number of cores
+you are using (or of NPAR, but it does not work with wannier as far as we 
+know). So, if you use 64 bands for the scf calculation, then use 64
+cores (or 32, or 16...) for the wannier part. Otherwise VASP will
+increase the number of bands to the to the smallest integer multiple of
+the number of cores that is larger or equal than the specified value in
+the INCAR or the one read in from the WAVECAR file.

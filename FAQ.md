@@ -87,13 +87,11 @@ Assuming that you have no entangled bands you have to match number
 of bands and number of wannier functions with the number of projections
 defined.
 
- The wannier90 keyword ?spin? is only used when plotting - so it has no effect on the calculations. (I think I should probably change the code so that if spinors=true, you can?t set the spin variable)
-
 ### Kramers degeneracy broken by Wannier interpolation/interpolation of bands on equivalent k-paths gives different result
 Try setting `use_ws_distance = .true.` in the .win input file, it might be able to solve both problems.
 
 ### hexagonal cells --- Error: too many neighbours found
-This is an issue with hexagonal cells, and fine k-point grids. There is no need to change search_shells. All you need to do is to specify the unit cell parameters more precisely.
+This is an issue with hexagonal cells, and fine k-point grids. There is no need to change `search_shells`. All you need to do is to specify the unit cell parameters more precisely.
  
 
 ## pw2wannier90
@@ -102,7 +100,7 @@ The key point is that if you have a system with spin-orbit coupling - then you c
 The keywords  `spin_component = up` and `spin_component = down` in pw2wannier90 are not valid. Pw2wannier90 should probably be improved to give a more sensible error message in this case.
 
 ### Error: Lattice mismatch
-In wannier90 the default units for the coordinates of the unit cell are Angstroms. To instruct the program that you want the coordinates in Bohrs you need to add `Bohr` to the first line inside the unit_cell_cart block. If, for instance, in the scf file the coordinates of the unit cell are given in 'alat' and also you have specified celldm(1), then the coordinates will be in units of Bohr. In the wannier90 input file (.win), in order to have the same coordinates, you will have to write
+In wannier90 the default units for the coordinates of the unit cell are Angstroms. To instruct the program that you want the coordinates in Bohrs you need to add `Bohr` to the first line inside the `unit_cell_cart` block. If, for instance, in the scf file the coordinates of the unit cell are given in 'alat' and also you have specified celldm(1), then the coordinates will be in units of Bohr. In the wannier90 input file (.win), in order to have the same coordinates, you will have to write
 
 `begin unit_cell_cart`
 

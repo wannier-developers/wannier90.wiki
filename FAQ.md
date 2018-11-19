@@ -69,8 +69,8 @@ For examples of how to use pw and wannier90 in conjunction with each other, see 
 Tutorial.
 
 # From the mailing list
-## Issues arising from using wannier90.x
-It is worth to mention that many of the general issues arising from using wannier90.x and postw90.x may be solved by making sure to have the latest version of these programs installed, which can be downloaded from the wannier-developer repository on GitHub.
+## Issues arising from the use of wannier90.x and postw90.x
+It is worth mentioning that many of the general issues arising from the use of wannier90.x and postw90.x may be solved by simply making sure to have the most recent version of these programs installed, which can be downloaded from the wannier-developer repository on GitHub.
 
 ### How do I choose the orbitals in the projection block?
 Our experience is that when computing Wannier functions for an isolated set of bands, setting the projections to *random* usually works just fine - in other words the minimisation is fairly robust to the initial guess for the WFs.
@@ -83,15 +83,16 @@ Alternatively, one can use the SCDM-k algorithm [[Damle, Lin arXiv:1703.06958](h
 If `spinors=true` in the .win file, then a spinor_projections block is written to the .nnkp file; otherwise it's a projections block. In both cases, the projections are defined in the .win file within the projections block (see Chapter 3 of user guide). This was done to preserve backward compatibility when spinor projections were added.
 
 ### "param_get_projection: too many projections defined "
-Assuming that you have no entangled bands you have to match number
-of bands and number of wannier functions with the number of projections
-defined.
+Assuming you have no entangled bands (which is the most common scenario for this error to appear), you have to match number of bands and number of wannier functions with the number of projections defined. The number of bands must take into account whether there are excluded bands or not, i.e. number of bands = total number of bands in the valence manifold - number of excluded bands.
 
-### Kramers degeneracy broken by Wannier interpolation/interpolation of bands on equivalent k-paths gives different result
+### Kramers degeneracy broken by Wannier interpolation OR interpolation of bands on equivalent k-paths gives different result
 Try setting `use_ws_distance = .true.` in the .win input file, it might be able to solve both problems.
 
-### hexagonal cells --- Error: too many neighbours found
-This is an issue with hexagonal cells, and fine k-point grids. There is no need to change `search_shells`. All you need to do is to specify the unit cell parameters more precisely.
+### Hexagonal cells---Error: too many neighbours found
+This is usually an error arising when using a fine k-point grids. The problem might be solved by specifying the unit cell parameters more precisely.
+
+### Wannier functions spreads too large
+Setting `guiding_centres=T` in your wannier input file might resolve the issue with the large spreads.
  
 
 ## pw2wannier90
@@ -110,7 +111,9 @@ In wannier90 the default units for the coordinates of the unit cell are Angstrom
 
 `end unit_cell_cart`
 
-
+### Reciprocal vectors in Quantum espresso differ from Wannier90's
+Actually, they are the same but printed in different units, Wannier90 uses Ang^-1, QE uses 2*pi/alat units.
+If you multiply the QE reciprocal vectors by 2*pi/a = 2*pi/alat you exactly get the Wannier90 ones.
 
 ## Other interfaces
 ### VASP --- NBANDS changes during calculation

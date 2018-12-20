@@ -14,7 +14,7 @@ Read the file `test-suite/README` in the repository.
 [[Merging from the official repository in my fork|MergeFromUpstream]]
 
 ## Buildbot Test Farm
-New merges into the development branch are checked on multiple platforms / compilers using the Oxford Materials Modelling Laboratory [buildbot test farm](http://129.67.86.21:8010/)
+New merges into the development branch are checked on multiple platforms / compilers using the QEF [buildbot test farm](http://130.186.13.169:8010/#/builders)
 
 ## Discussions on development details
 

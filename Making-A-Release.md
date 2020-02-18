@@ -31,3 +31,14 @@ Finally:
 
 * Merge ``develop`` into ``master`` (with a pull request from the website)
   
+* Fix the website
+
+  - Add news
+  - possibly update features of the code
+  - download page (version and date of the most recent release, and link at the bottom of the previous releases)
+  - support page (link to newer documentation PDFs)
+  - 
+
+
+
+* Send a notification to the mailing list

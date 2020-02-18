@@ -1,7 +1,7 @@
 To make a release:
 
 Preliminary steps
-* Update various files, including:
+* Update various files (see e.g. #311 for v3.1), including:
   * Release number (in the code, in the docs and tutorial, ...)
   * Changelog
   * Contributors, in:

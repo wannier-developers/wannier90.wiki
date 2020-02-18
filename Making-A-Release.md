@@ -37,7 +37,6 @@ Finally:
   - possibly update features of the code
   - download page (version and date of the most recent release, and link at the bottom of the previous releases)
   - support page (link to newer documentation PDFs)
-  - 
 
 
 

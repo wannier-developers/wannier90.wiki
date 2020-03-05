@@ -1,7 +1,7 @@
 To make a release:
 
 Preliminary steps
-* Update various files (see e.g. [#311](https://github.com/wannier-developers/wannier90/pull/311) for v3.1), including:
+* Update various files (see e.g. [#311](https://github.com/wannier-developers/wannier90/pull/311) for v3.1, with minor changes in [#316](https://github.com/wannier-developers/wannier90/pull/316)), including:
   * Release number (in the code, in the docs and tutorial, ...)
   * Changelog
   * Contributors, in:
@@ -14,12 +14,12 @@ Preliminary steps
 * Check on the [test farm](http://130.186.13.169:8010/#/builders) if all compilers work 
 * Recompile docs and add/commit the final pdf into ``doc/compiled_doc`` replacing old versions (do it only when you are sure the PDF is final, to avoid the increase of the repository size with too many PDFs).
 * If Quantum ESPRESSO has made a new release, make sure the `post-X.Y` folder is updated to the appropriate release, synchronise the file from/to the [Quantum ESPRESSO main code on GitLab](https://gitlab.com/QEF/q-e).
-* The FORD docs?
-* [to be completed...]
+* Recompile the FORD docs (folder `autodoc`)
 
 Finally:
-* Create a tag with format ``vX.Y`` or   ``vX.Y.Z``: first go in the ``develop`` branch 
-  (updated, i.e. at the latest commit) and run (in the main repo, not in your fork):
+* make the final PR on master
+* Create a tag with format ``vX.Y`` or   ``vX.Y.Z`` on the latest master commit (after merging the PR)
+  via
   
   ``git tag vX.Y.Z``
 
@@ -29,7 +29,7 @@ Finally:
 
   ``git push --tags``
 
-* Merge ``develop`` into ``master`` (with a pull request from the website)
+* Merge ``master`` into ``develop`` (via an intermediate temporary branch)
   
 * Fix the website
 
@@ -37,7 +37,7 @@ Finally:
   - possibly update features of the code
   - download page (version and date of the most recent release, and link at the bottom of the previous releases)
   - support page (link to newer documentation PDFs)
-
+  - add FORD docs (via SSH)
 
 
 * Send a notification to the mailing list

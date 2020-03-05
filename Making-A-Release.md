@@ -38,6 +38,7 @@ Finally:
   - download page (version and date of the most recent release, and link at the bottom of the previous releases)
   - support page (link to newer documentation PDFs)
   - add FORD docs (via SSH)
+  - update the 'History' page
 
 
 * Send a notification to the mailing list

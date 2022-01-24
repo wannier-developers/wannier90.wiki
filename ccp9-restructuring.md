@@ -23,7 +23,7 @@ The Wannier function representation provided by Wannier90 is extremely useful fo
 |                                   |                                                        |
 | src/postw90/postw90_readwrite.F90 | io routines specific to postw90.x                      |
 | src/postw90/postw90_types.F90     | types specific to operation of postw90.x               |
-|-----------------------------------|--------------------------------------------------------|
+
 
 - MPI communicators, originating in the calling program, are passed as explicit arguments to all parallel routines;
 

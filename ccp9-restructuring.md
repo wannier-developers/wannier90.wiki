@@ -1,4 +1,4 @@
-## CCP9 restructuring of Wannier90 sources
+## CCP9 restructuring of Wannier90 source
 21 Jan 2022
 
 ### Overview
@@ -39,7 +39,7 @@ Convenience functions are being developed that expose the core Wannier90 functio
 
 New additions or modifications to the code should take into account the following changes.
 
-1. Error handling is now more involved.  Because fortran has no mechanism to throw/catch errors, this behaviour is emulated by setting a variable to denote the error conditioning and immediately returning from the current subroutine.  Here is shown how to set the error for the case of an allocate call that did not return successfully, the variable storing the error state is called `error`:
+1. Error handling is now more involved.  Because fortran has no mechanism to throw/catch errors, this behaviour is emulated by setting a variable to denote the error condition and immediately returning from the current subroutine.  Here is shown how to set the error for the case of an allocate call that did not return successfully, the variable storing the error state is called `error`:
 
    ```Fortran
     allocate (cwb(num_wann, num_bands), stat=ierr)
@@ -67,4 +67,4 @@ New additions or modifications to the code should take into account the followin
 
 3. The `error` variable and the communicator `comm` should ideally be kept as the final two arguments to subroutines (unless optional arguments are truly necessary).
 
-4. Don't anywhere assume MPI_COMM_WORLD: use the `comm` variable.
+4. Don't anywhere assume MPI_COMM_WORLD: use the `comm%comm` variable.

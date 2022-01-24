@@ -51,7 +51,7 @@ New additions or modifications to the code should take into account the followin
 
    The error condition can be set by various routines, they differ only in that they store a different (integer) code for return to the calling program.  Other examples are: `set_error_input(error, 'some message')'`, or `set_error_fatal(error, 'some message')'`.  The different error kinds are defined in src/error.F90.
 
-   Any call to a subroutine or function that is capable of causing an error condition (and therefore expects an error variable as an argument) must test immediately whether or not the error condition has been set.  We have implemented the error variable as allocatable: the test for an error is whether or not the variable (here called `error`) is allocated.
+   Any call to a subroutine or function that is capable of causing an error condition (and therefore expects an error variable as an argument) must test immediately whether or not the error condition has been set and, if so, also return immediately.  We have implemented the error variable as allocatable: the test for an error is whether or not the variable (here called `error`) is allocated.
 
    ```Fortran
     if (lsitesymmetry) then
@@ -61,7 +61,7 @@ New additions or modifications to the code should take into account the followin
     endif
    ```
 
-   If the error variable is always declared as `intent(out)`, then the runtime system will identify (fatally) any call to the function when an already allocated error variable is passed.  This will allow the identification of any (preceding) error that was not identified in this way.
+   If the error variable is always declared as `intent(out)`, then the runtime system will identify (fatally) any call to the function when an already allocated error variable is passed.  This will allow the identification of any (preceding) error that was not correctly handled in this way (i.e. failure to check the error variable on subroutine return).
 
 2. Data should not be added to the various modules, instead new variables should be added to the existing defined types, if appropriate, or a new type should be created and instances of this passed down the call tree as subroutine arguments.  New types should be added to src/postw90/postw90_types.F90, src/wannier90_types.F90 or src/types.F90 as is most fitting (see table above).
 

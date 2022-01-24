@@ -13,16 +13,17 @@ The Wannier function representation provided by Wannier90 is extremely useful fo
 
 - input parameters, type definitions and i/o routines required for wannier90.x and postw90.x have been separated from each other.  They are now organised in different files and to allow the (almost) completely independent operation of the two executables or corresponding library routines;
 
-        |-----------------------------------|--------------------------------------------------------|
-        | src/wannier90_readwrite.F90       | io routines specific to wannier90.x                    |
-        | src/wannier90_types.F90           | types specific to operation of wannier90.x             |
-        |                                   |                                                        |
-        | src/readwrite.F90                 | io routines used by both wannier90.x and postw90.x     |
-        | src/types.F90                     | types used by both wannier90.x and postw90.x           |
-        |                                   |                                                        |
-        | src/postw90/postw90_readwrite.F90 | io routines specific to postw90.x                      |
-        | src/postw90/postw90_types.F90     | types specific to operation of postw90.x               |
-        |-----------------------------------|--------------------------------------------------------|
+| file                              | purpose                                                |
+|-----------------------------------|--------------------------------------------------------|
+| src/wannier90_readwrite.F90       | io routines specific to wannier90.x                    |
+| src/wannier90_types.F90           | types specific to operation of wannier90.x             |
+|                                   |                                                        |
+| src/readwrite.F90                 | io routines used by both wannier90.x and postw90.x     |
+| src/types.F90                     | types used by both wannier90.x and postw90.x           |
+|                                   |                                                        |
+| src/postw90/postw90_readwrite.F90 | io routines specific to postw90.x                      |
+| src/postw90/postw90_types.F90     | types specific to operation of postw90.x               |
+|-----------------------------------|--------------------------------------------------------|
 
 - MPI communicators, originating in the calling program, are passed as explicit arguments to all parallel routines;
 

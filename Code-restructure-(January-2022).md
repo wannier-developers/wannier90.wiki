@@ -3,17 +3,21 @@
 
 ### Overview
 
-The Wannier function representation provided by Wannier90 is extremely useful for the calculation of diverse materials properties and forms an important part in many research workflows.  Wannier90 both uses the outputs of various ab initio codes and provides the inputs for various advanced studies which require an efficient real-space representation of the band structure problem.  As part of the UK's CCP9 project, restructuring of the Wannier90 source has been conducted with the aim of constructing a library interface to Wannier90 functionality capable of being invoked by an external calling program in a parallel (MPI) environment and able to perform at scale.  This objective places some new requirements on the Wannier90 code and motivated the following significant code changes:
+The Wannier function representation provided by Wannier90 is extremely useful for the calculation of diverse materials properties and forms an important part in many research workflows.  Wannier90 both uses the outputs of various ab initio codes and provides the inputs for various advanced studies which require an efficient real-space representation of the band structure problem.  As part of the UK's Computational Collaborative Project for the Study of the Electronic Structure of Condensed Matter (CCP9), we have been working on restructuring the Wannier90 source with the aim of creating a library interface to Wannier90 functionality that is capable of being invoked by an external calling program in a parallel (MPI) environment and that is able to perform at scale.  This objective places some new requirements on the Wannier90 code and has motivated some significant changes to the structure of the code since the last release (v3.1.0)"
 
-- the elimination of "common blocks" (shared module data), which previously caused the operation of Wannier90 to be highly "state-full".  Instead of data members and control parameters being set up in the shared module data, with subsequent function calls acting on the stored data, it is desirable for library subroutines to operate exclusively upon data passed as formal arguments;
+**Stage 1**: [complete] 
+- Pull request #360 https://github.com/wannier-developers/wannier90/pull/360: explicit passing of arguments to subroutines rather than "use"-ing module variables. 
 
-- the large number of variables controlling the action of different functions and representing different physical quantities have been grouped together as new defined types allowing formal argument lists to be shorter and less susceptible to error.  As well as making the meaning of different variables more obvious, type checking provides significant protection against errors in argument lists;
+**Stage 2**: [pull request ready to be merged; timeframe: will merge into develop in early February 2022]
+- The elimination of "common blocks" (shared module data), which previously caused the operation of Wannier90 to be highly "state-full".  Instead of data members and control parameters being set up in shared module data, with subsequent function calls acting on the stored data, library subroutines operate exclusively upon data passed as formal arguments;
 
-- only a small number of variables and properties of a fundamental nature, where no ambiguity is possible, have not been encapsulated in new data types;
+- The large number of variables controlling the action of different functions and representing different physical quantities have been grouped together as new defined types allowing formal argument lists to be shorter and less susceptible to error.  As well as making the meaning of different variables more obvious, type checking provides significant protection against errors in argument lists;
 
-- input parameters, type definitions and i/o routines required for wannier90.x and postw90.x have been separated from each other.  They are now organised in different files and to allow the (almost) completely independent operation of the two executables or corresponding library routines;
+- Only a small number of variables and properties of a fundamental nature, where no ambiguity is possible, have not been encapsulated in new data types;
 
-| file                              | purpose                                                |
+- Input parameters, type definitions and i/o routines required for wannier90.x and postw90.x have been separated from each other.  They are now organised in different files and to allow the (almost) completely independent operation of the two executables or corresponding library routines;
+
+| File                              | Purpose                                                |
 |-----------------------------------|--------------------------------------------------------|
 | src/wannier90_readwrite.F90       | io routines specific to wannier90.x                    |
 | src/wannier90_types.F90           | types specific to operation of wannier90.x             |
@@ -27,19 +31,21 @@ The Wannier function representation provided by Wannier90 is extremely useful fo
 
 - MPI communicators, originating in the external calling program, are passed as explicit arguments to all parallel routines;
 
-- print output from the code is directed to a stream that is to be provided by the calling program (no assumption is made about this); and
-
-- redesigning the handling of error conditions to ardently defer program exit to the calling program.  Error conditions potentially generated at different parts of the code are caught after each subroutine call, returned up the call graph, and passed to the calling function as an error code together with informative message.
+- Print output from the code is directed to a stream that is to be provided by the calling program (no assumption is made about this); and
 
 The top level executables wannier90.x and postw90.x now consist essentially of wrappers around core library routines, calling mpi_init() and mpi_finalize().
 
-Convenience functions are being developed that expose the core Wannier90 functionality--the set of subroutines and their arguments--with more or less complexity and that provide alternative ways (alongside reading of the control file) to set or reset variables and control Wannier90 behaviour.
+**Stage 3** [in progress, time-frame for merging: late February 2022]
+- redesign of the handling of error conditions to ardently defer program exit to the calling program.  Error conditions potentially generated in different parts of the code are caught after each subroutine call, returned up the call graph, and passed to the calling function as an error code together with informative message.
+
+**Stage 4** [in preparation]
+- Convenience functions are being developed that expose the core Wannier90 functionality--the set of subroutines and their arguments--with more or less complexity and that provide alternative ways (alongside reading of the control file) to set or reset variables and control Wannier90 behaviour.
 
 ### Programmer's guide
 
 New additions or modifications to the code should take into account the following changes.
 
-1. Error handling is now more involved.  Because fortran has no mechanism to throw/catch errors, this behaviour is emulated by setting a variable to denote the error condition and immediately returning from the current subroutine.  Here is shown how to set the error for the case of an allocate call that did not return successfully, the variable storing the error state is called `error`:
+1. Following Stage 3, error handling will be more involved.  Because fortran has no mechanism to throw/catch errors, this behaviour is emulated by setting a variable to denote the error condition and immediately returning from the current subroutine.  Here is shown how to set the error for the case of an allocate call that did not return successfully, the variable storing the error state is called `error`:
 
    ```Fortran
     allocate (cwb(num_wann, num_bands), stat=ierr)
@@ -63,7 +69,7 @@ New additions or modifications to the code should take into account the followin
 
    If the error variable is always declared as `intent(out)`, then the runtime system will identify (fatally) any call to the function when an already allocated error variable is passed.  This will allow the identification of any (preceding) error that was not correctly handled in this way (i.e. failure to check the error variable on subroutine return).
 
-2. Data should not be added to the various modules, instead new variables should be added to the existing defined types, if appropriate, or a new type should be created and instances of this passed down the call tree as subroutine arguments.  New types should be added to src/postw90/postw90_types.F90, src/wannier90_types.F90 or src/types.F90 as is most fitting (see table above).
+2. Following Stage 2, data should not be added to the various modules, instead new variables should be added to the existing defined types, if appropriate, or a new type should be created and instances of this passed down the call tree as subroutine arguments.  New types should be added to src/postw90/postw90_types.F90, src/wannier90_types.F90 or src/types.F90 as is most fitting (see table above).
 
 3. The `error` variable and the communicator `comm` should ideally be kept as the final two arguments to subroutines (unless optional arguments are truly necessary).
 

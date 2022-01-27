@@ -38,7 +38,7 @@ The Wannier function representation provided by Wannier90 is extremely useful fo
 The top level executables wannier90.x and postw90.x now consist essentially of wrappers around core library routines, calling mpi_init() and mpi_finalize().
 
 **Stage 3** [in progress, timeframe: late February 2022]
-- redesign of the handling of error conditions to ardently defer program exit to the calling program.  Error conditions potentially generated in different parts of the code are caught after each subroutine call, returned up the call graph, and passed to the calling function as an error code together with informative message. This approach has been in part inspired by the work of Bálint Aradi on [ErrorFx](https://github.com/aradi/errorfx)
+- redesign of the handling of error conditions to ardently defer program exit to the calling program.  Error conditions potentially generated in different parts of the code are caught after each subroutine call, returned up the call graph, and passed to the calling function as an error code together with informative message. This approach has been in part inspired by the work of Bálint Aradi on [ErrorFx](https://github.com/aradi/errorfx).
 
 **Stage 4** [in preparation]
 - Convenience functions are being developed that expose the core Wannier90 functionality--the set of subroutines and their arguments--with more or less complexity and that provide alternative ways (alongside reading of the control file) to set or reset variables and control Wannier90 behaviour.

@@ -38,7 +38,7 @@ The Wannier function representation provided by Wannier90 is extremely useful fo
 The top level executables wannier90.x and postw90.x now consist essentially of wrappers around core library routines, calling mpi_init() and mpi_finalize().
 
 **Stage 3** [in progress, timeframe: late February 2022]
-- redesign of the handling of error conditions to ardently defer program exit to the calling program.  Error conditions potentially generated in different parts of the code are caught after each subroutine call, returned up the call graph, and passed to the calling function as an error code together with informative message.
+- redesign of the handling of error conditions to ardently defer program exit to the calling program.  Error conditions potentially generated in different parts of the code are caught after each subroutine call, returned up the call graph, and passed to the calling function as an error code together with informative message. This approach has been in part inspired by the work of Bálint Aradi on [ErrorFx](https://github.com/aradi/errorfx)
 
 **Stage 4** [in preparation]
 - Convenience functions are being developed that expose the core Wannier90 functionality--the set of subroutines and their arguments--with more or less complexity and that provide alternative ways (alongside reading of the control file) to set or reset variables and control Wannier90 behaviour.
@@ -47,7 +47,11 @@ The top level executables wannier90.x and postw90.x now consist essentially of w
 
 New additions or modifications to the code should take into account the following changes.
 
-1. Following Stage 3, error handling will be more involved.  Because fortran has no mechanism to throw/catch errors, this behaviour is emulated by setting a variable to denote the error condition and immediately returning from the current subroutine.  Here is shown how to set the error for the case of an allocate call that did not return successfully, the variable storing the error state is called `error`:
+1. Don't anywhere assume MPI_COMM_WORLD: use the `comm%comm` variable.
+
+2. Following Stage 2, data should not be added to the various modules, instead new variables should be added to the existing defined types, if appropriate, or a new type should be created and instances of this passed down the call tree as subroutine arguments.  New types should be added to src/postw90/postw90_types.F90, src/wannier90_types.F90 or src/types.F90 as is most fitting (see table above).
+
+3. Following Stage 3, error handling will be more involved.  Because fortran has no mechanism to throw/catch errors, this behaviour is emulated by setting a variable to denote the error condition and immediately returning from the current subroutine.  Here is shown how to set the error for the case of an allocate call that did not return successfully, the variable storing the error state is called `error`:
 
    ```Fortran
     allocate (cwb(num_wann, num_bands), stat=ierr)
@@ -71,8 +75,5 @@ New additions or modifications to the code should take into account the followin
 
    If the error variable is always declared as `intent(out)`, then the runtime system will identify (fatally) any call to the function when an already allocated error variable is passed.  This will allow the identification of any (preceding) error that was not correctly handled in this way (i.e. failure to check the error variable on subroutine return).
 
-2. Following Stage 2, data should not be added to the various modules, instead new variables should be added to the existing defined types, if appropriate, or a new type should be created and instances of this passed down the call tree as subroutine arguments.  New types should be added to src/postw90/postw90_types.F90, src/wannier90_types.F90 or src/types.F90 as is most fitting (see table above).
+4. The `error` variable and the communicator `comm` should ideally be kept as the final two arguments to subroutines (unless optional arguments are truly necessary).
 
-3. The `error` variable and the communicator `comm` should ideally be kept as the final two arguments to subroutines (unless optional arguments are truly necessary).
-
-4. Don't anywhere assume MPI_COMM_WORLD: use the `comm%comm` variable.

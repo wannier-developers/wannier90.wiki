@@ -3,13 +3,13 @@
 
 ### Overview
 
-The Wannier function representation provided by Wannier90 is extremely useful for the calculation of diverse materials properties and forms an important part in many research workflows.  Wannier90 both uses the outputs of various ab initio codes and provides the inputs for various advanced studies which require an efficient real-space representation of the band structure problem.  As part of the UK's CCP9 project, restructuring of the Wannier90 source has been conducted with the aim of constructing a library interface to Wannier90 functionality capable of being invoked in a parallel (MPI) environment and to perform at scale.  This objective places some new requirements on the Wannier90 code and motivated the following significant code changes:
+The Wannier function representation provided by Wannier90 is extremely useful for the calculation of diverse materials properties and forms an important part in many research workflows.  Wannier90 both uses the outputs of various ab initio codes and provides the inputs for various advanced studies which require an efficient real-space representation of the band structure problem.  As part of the UK's CCP9 project, restructuring of the Wannier90 source has been conducted with the aim of constructing a library interface to Wannier90 functionality capable of being invoked by an external calling program in a parallel (MPI) environment and able to perform at scale.  This objective places some new requirements on the Wannier90 code and motivated the following significant code changes:
 
-- the elimination of "common blocks" (shared module data), which previously caused the operation of Wannier90 to be highly "state-full."  Where in the past data members and control parameters were setup in the share module data before subsequent function calls would act on the stored data, it is desirable for library subroutines to operate exclusively upon data passed as formal arguments;
+- the elimination of "common blocks" (shared module data), which previously caused the operation of Wannier90 to be highly "state-full".  Instead of data members and control parameters being set up in the shared module data, with subsequent function calls acting on the stored data, it is desirable for library subroutines to operate exclusively upon data passed as formal arguments;
 
 - the large number of variables controlling the action of different functions and representing different physical quantities have been grouped together as new defined types allowing formal argument lists to be shorter and less susceptible to error.  As well as making the meaning of different variables more obvious, type checking provides significant protection against errors in argument lists;
 
-- in particular, variables and properties of fundamental nature, where no ambiguity is possible, have not been encapsulated in new data types;
+- only a small number of variables and properties of a fundamental nature, where no ambiguity is possible, have not been encapsulated in new data types;
 
 - input parameters, type definitions and i/o routines required for wannier90.x and postw90.x have been separated from each other.  They are now organised in different files and to allow the (almost) completely independent operation of the two executables or corresponding library routines;
 
@@ -25,7 +25,7 @@ The Wannier function representation provided by Wannier90 is extremely useful fo
 | src/postw90/postw90_types.F90     | types specific to operation of postw90.x               |
 
 
-- MPI communicators, originating in the calling program, are passed as explicit arguments to all parallel routines;
+- MPI communicators, originating in the external calling program, are passed as explicit arguments to all parallel routines;
 
 - print output from the code is directed to a stream that is to be provided by the calling program (no assumption is made about this); and
 

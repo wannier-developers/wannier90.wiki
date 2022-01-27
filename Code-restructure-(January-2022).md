@@ -6,7 +6,7 @@
 The Wannier function representation provided by Wannier90 is extremely useful for the calculation of diverse materials properties and forms an important part in many research workflows.  Wannier90 both uses the outputs of various ab initio codes and provides the inputs for various advanced studies which require an efficient real-space representation of the band structure problem.  As part of the UK's Computational Collaborative Project for the Study of the Electronic Structure of Condensed Matter (CCP9), we have been working on restructuring the Wannier90 source with the aim of creating a library interface to Wannier90 functionality that is capable of being invoked by an external calling program in a parallel (MPI) environment and that is able to perform at scale.  This objective places some new requirements on the Wannier90 code and has motivated some significant changes to the structure of the code since the last release (v3.1.0)"
 
 **Stage 1**: [complete] 
-- Pull request #360 https://github.com/wannier-developers/wannier90/pull/360: explicit passing of arguments to subroutines rather than "use"-ing module variables. 
+- Pull request [PR #360](https://github.com/wannier-developers/wannier90/pull/360): explicit passing of arguments to subroutines rather than "use"-ing module variables. 
 
 **Stage 2**: [pull request ready to be merged; timeframe: will merge into develop in early February 2022]
 - The elimination of "common blocks" (shared module data), which previously caused the operation of Wannier90 to be highly "state-full".  Instead of data members and control parameters being set up in shared module data, with subsequent function calls acting on the stored data, library subroutines operate exclusively upon data passed as formal arguments;

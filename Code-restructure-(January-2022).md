@@ -8,7 +8,9 @@ The Wannier function representation provided by Wannier90 is extremely useful fo
 **Stage 1**: [complete] 
 - Pull request [PR #360](https://github.com/wannier-developers/wannier90/pull/360): explicit passing of arguments to subroutines rather than "use"-ing module variables. 
 
-**Stage 2**: [pull request [PR #360](https://github.com/wannier-developers/wannier90/pull/394) ready to be merged; timeframe: will merge into develop in early February 2022]
+**Stage 2**: [ready to be merged into develop branch; timeframe: early February 2022]
+- Pull request [PR #394](https://github.com/wannier-developers/wannier90/pull/394)
+
 - Further work to eliminate "common blocks" (shared module data), which previously caused the operation of Wannier90 to be highly "state-full".  Instead of data members and control parameters being set up in shared module data, with subsequent function calls acting on the stored data, library subroutines operate exclusively upon data passed as formal arguments;
 
 - The large number of variables controlling the action of different functions and representing different physical quantities have been grouped together as new defined types allowing formal argument lists to be shorter and less susceptible to error.  As well as making the meaning of different variables more obvious, type checking provides significant protection against errors in argument lists;
@@ -35,7 +37,7 @@ The Wannier function representation provided by Wannier90 is extremely useful fo
 
 The top level executables wannier90.x and postw90.x now consist essentially of wrappers around core library routines, calling mpi_init() and mpi_finalize().
 
-**Stage 3** [in progress, time-frame for merging: late February 2022]
+**Stage 3** [in progress, timeframe: late February 2022]
 - redesign of the handling of error conditions to ardently defer program exit to the calling program.  Error conditions potentially generated in different parts of the code are caught after each subroutine call, returned up the call graph, and passed to the calling function as an error code together with informative message.
 
 **Stage 4** [in preparation]

@@ -31,9 +31,11 @@ The Wannier function representation provided by Wannier90 is extremely useful fo
 | src/postw90/postw90_types.F90     | types specific to operation of postw90.x               |
 
 
-- MPI communicators, originating in the external calling program, are passed as explicit arguments to all parallel routines;
+- MPI communicators, originating in the external calling program, are passed as explicit arguments to all parallel routines (therefore don't assume MPI_COMM_WORLD but use the `comm%comm` variable); and
 
-- Print output from the code is directed to a stream that is to be provided by the calling program (no assumption is made about this); and
+- Print output from the code is directed to a stream that is to be provided by the calling program (no assumption is made about this).
+
+Data should not be added to the various modules, instead new variables should be added to the existing defined types, if appropriate, or a new type should be created and instances of this passed down the call tree as subroutine arguments.  New types should be added to src/postw90/postw90_types.F90, src/wannier90_types.F90 or src/types.F90 as is most fitting (see table above).
 
 The top level executables wannier90.x and postw90.x now consist essentially of wrappers around core library routines, calling mpi_init() and mpi_finalize().
 
@@ -45,27 +47,23 @@ The top level executables wannier90.x and postw90.x now consist essentially of w
 **Stage 4** [in preparation]
 - Convenience functions are being developed that expose the core Wannier90 functionality--the set of subroutines and their arguments--with more or less complexity and that provide alternative ways (alongside reading of the control file) to set or reset variables and control Wannier90 behaviour.
 
-### Programmer's guide
+### Notes for programmers about error handling
 
-New additions or modifications to the code should take into account the following changes.
-
-1. Don't anywhere assume MPI_COMM_WORLD: use the `comm%comm` variable.
-
-2. Following Stage 2, data should not be added to the various modules, instead new variables should be added to the existing defined types, if appropriate, or a new type should be created and instances of this passed down the call tree as subroutine arguments.  New types should be added to src/postw90/postw90_types.F90, src/wannier90_types.F90 or src/types.F90 as is most fitting (see table above).
-
-3. Following Stage 3, error handling will be more involved.  Because fortran has no mechanism to throw/catch errors, this behaviour is emulated by setting a variable to denote the error condition and immediately returning from the current subroutine.  Here is shown how to set the error for the case of an allocate call that did not return successfully, the variable storing the error state is called `error`:
+Following Stage 3, error handling is now more involved.  Because fortran has no mechanism to throw/catch errors, this behaviour is emulated by setting a variable to denote the error condition and immediately returning from the current subroutine.  Here is shown how to set the error for the case of an allocate call that did not return successfully, the variable storing the error state is of type `type(w90_error_type)`, here is an instance called `error`:
 
    ```Fortran
     allocate (cwb(num_wann, num_bands), stat=ierr)
     if (ierr /= 0) then
-      call set_error_alloc(error, 'Error allocating cwb in dis_extract')
+      call set_error_alloc(error, 'Error allocating cwb in dis_extract',comm)
       return
     endif
    ```
 
-   The error condition can be set by various routines, they differ only in that they store a different (integer) code for return to the calling program.  Other examples are: `set_error_input(error, 'some message')'`, or `set_error_fatal(error, 'some message')'`.  The different error kinds are defined in src/error.F90.
+`type(w90_error_type)` is defined in the `w90_error` module (source file `src/error.F90`).  The MPI communicator `comm` argument to the error setting functions (see below) is required because the error system is designed to be aware of error conditions triggered by other MPI ranks.
 
-   Any call to a subroutine or function that is capable of causing an error condition (and therefore expects an error variable as an argument) must test immediately whether or not the error condition has been set and, if so, also return immediately.  We have implemented the error variable as allocatable: the test for an error is whether or not the variable (here called `error`) is allocated.
+Instances of `type(w90_error_type)` are used with the `allocatable` attribute and are allocated when an error is encountered.
+
+Immediately after any call to a subroutine or function that is capable of causing an error condition (where an error variable is passed as an argument), the status of the error variable must be tested.  The test for an error is whether or not the variable (here called `error`) is allocated.
 
    ```Fortran
     if (lsitesymmetry) then
@@ -75,7 +73,25 @@ New additions or modifications to the code should take into account the followin
     endif
    ```
 
-   If the error variable is always declared as `intent(out)`, then the runtime system will identify (fatally) any call to the function when an already allocated error variable is passed.  This will allow the identification of any (preceding) error that was not correctly handled in this way (i.e. failure to check the error variable on subroutine return).
+If the error variable is not checked and is passed to a subsequent subroutine already allocated, this will cause the code to exit with an `untrapped error` message, intended to identify programming mistakes (failure to check error status). This works because the error variable is always declared as `intent(out)`, then the runtime system will deallocate the error variable in any subroutine call where it is already allocated.  The deallocation invokes an additional subroutine via fortran's `final` mechanism.
 
-4. The `error` variable and the communicator `comm` should ideally be kept as the final two arguments to subroutines (unless optional arguments are truly necessary).
+Summary:
+1. Always pass the error variable of type `type(w90_error_type)`, from the `w90_error` module, to any subroutines that may encounter error;
+2. The error variable must have the ``intent(out)`` property;
+3. Include a meaningful message when setting an error condition using a `set_error_` subroutine (see table below);
+4. Immediately `return` after setting an error condition;
+5. Immediately after every subroutine call, test whether the error variable has been allocated and, if it has, then `return` immediately; and
+6. The `error` variable and the communicator `comm` should ideally be kept as the final two arguments to subroutines (unless optional arguments are truly necessary).
 
+The error condition can be set by various routines, they differ only in that they store a different (integer) code for return to the calling program.  The different error kinds are defined in src/error.F90.
+
+| Subroutine                         | Intended use                                           |
+|------------------------------------|--------------------------------------------------------|
+| set_error_fatal(err, mesg, comm)   | generic fatal error                                    |
+| set_error_alloc(err, mesg, comm)   | error allocating                                       |
+| set_error_dealloc(err, mesg, comm) | error deallocating                                     |
+| set_error_mpi(err, mesg, comm)     | error encountered in an mpi call                       | 
+| set_error_input(err, mesg, comm)   | erroneous input                                        |
+| set_error_file(err, mesg, comm)    | error on file open                                     |
+| set_error_unconv(err, mesg, comm)  | non-fatal indication that convergence is not achieved  |
+| set_error_warn(err, mesg, comm)    | generic non-fatal error (warning)                      |

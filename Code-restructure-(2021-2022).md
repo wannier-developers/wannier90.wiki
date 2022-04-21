@@ -68,7 +68,7 @@ Immediately after any call to a subroutine or function that is capable of causin
    ```Fortran
     if (lsitesymmetry) then
       call sitesym_symmetrize_u_matrix(sitesym, u_matrix, num_bands, num_wann, num_kpts, num_wann, &
-                                       stdout, error)
+                                       stdout, error, comm)
       if (allocated(error)) return
     endif
    ```

@@ -1,5 +1,5 @@
 ## CCP9 restructuring of Wannier90 source
-24 Jan 2022
+Status as of 24 Jan 2022
 
 ### Overview
 

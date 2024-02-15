@@ -1,4 +1,4 @@
-To make a release:
+# How to make a new release
 
 Preliminary steps
 * Update various files (see e.g. [#311](https://github.com/wannier-developers/wannier90/pull/311) for v3.1, with minor changes in [#316](https://github.com/wannier-developers/wannier90/pull/316)), including:
@@ -28,6 +28,8 @@ Finally:
 * Push the tags to the official repository:
 
   ``git push --tags``
+
+* Create a new release on the GitHub interface, using the just-created git tag.
 
 * Merge ``master`` into ``develop`` (via an intermediate temporary branch)
   

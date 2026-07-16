@@ -12,9 +12,3 @@ Read the file `test-suite/README.md` in the repository.
 
 ## Buildbot Test Farm
 New merges into the development branch are checked on multiple platforms / compilers using the QEF [buildbot test farm](http://131.175.198.220:8010/#/builders)
-
-## Misc
-
-[[References and useful links|ReferencesAndLinks]]
-
-[[Making a release|Making-A-Release]]

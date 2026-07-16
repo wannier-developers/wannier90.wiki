@@ -15,8 +15,6 @@ New merges into the development branch are checked on multiple platforms / compi
 
 ## Discussions on development details
 
-[[Library Ideas|LibraryIdeas]]
-
 [[Test Suite Ideas|TestSuiteIdeas]]
 
 ## Misc
